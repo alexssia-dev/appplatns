@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Scan AI - Documentación</title>
+    <style>
+        /* Estilos Generales */
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; color: #333; max-width: 1000px; margin: 0 auto; background-color: #f0f2f0; padding: 20px; }
+        header { background: #2e7d32; color: white; padding: 1.5rem; text-align: center; border-radius: 8px 8px 0 0; }
+        
+        /* Estilo de las Pestañas (Navegación) */
+        .tab-container { display: flex; background: #1b5e20; overflow: hidden; border-radius: 0; }
+        .tab-link { background: none; border: none; outline: none; cursor: pointer; padding: 14px 20px; transition: 0.3s; color: white; font-size: 16px; flex: 1; text-align: center; border-bottom: 3px solid transparent; }
+        .tab-link:hover { background-color: #388e3c; }
+        .tab-link.active { background-color: #4caf50; border-bottom: 3px solid #fff; font-weight: bold; }
+
+        /* Contenido de las Pestañas */
+        .tab-content { display: none; background: white; padding: 30px; border-radius: 0 0 8px 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); animation: fadeEffect 0.5s; }
+        @keyframes fadeEffect { from {opacity: 0;} to {opacity: 1;} }
+
+        h2 { color: #2e7d32; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .code-block { background: #272822; color: #f8f8f2; padding: 15px; border-radius: 5px; font-family: 'Consolas', monospace; overflow-x: auto; }
+        .badge { background: #e8f5e9; border: 1px solid #c8e6c9; padding: 4px 10px; border-radius: 15px; margin-right: 5px; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Plant Scan AI</h1>
+    <p>Manual Técnico y Proceso de Desarrollo</p>
+</header>
+
+<div class="tab-container">
+    <button class="tab-link active" onclick="openTab(event, 'General')">General</button>
+    <button class="tab-link" onclick="openTab(event, 'Diseno')">Diseño UI</button>
+    <button class="tab-link" onclick="openTab(event, 'Logica')">Lógica (Bloques)</button>
+    <button class="tab-link" onclick="openTab(event, 'Manual')">Manual</button>
+</div>
+
+<div id="General" class="tab-content" style="display:block;">
+    <h2>1. Objetivo del Proyecto</h2>
+    <p>La aplicación busca ofrecer una interfaz minimalista de pantalla única[cite: 2]. Sus funciones principales son:</p>
+    <ul>
+        <li>Medición en tiempo real del nivel de luz ambiental en lux[cite: 2].</li>
+        <li>Escaneo rápido de plantas para mostrar información botánica en un WebViewer[cite: 2, 6].</li>
+    </ul>
+    <h3>Componentes Principales[cite: 26, 27]:</h3>
+    <p>
+        <span class="badge">LightSensor1</span>
+        <span class="badge">Look1 (IA)</span>
+        <span class="badge">WebViewer1</span>
+        <span class="badge">Button1</span>
+    </p>
+</div>
+
+<div id="Diseno" class="tab-content">
+    <h2>2. Interfaz de Usuario (UI)</h2>
+    <p>Para no saturar al usuario, el diseño se organiza verticalmente[cite: 4]:</p>
+    <ul>
+        <li><strong>Parte Superior:</strong> Título "Plant Scan AI" y etiqueta de valor Lux[cite: 5].</li>
+        <li><strong>Zona Central:</strong> WebViewer de gran tamaño para información o imágenes[cite: 6, 7].</li>
+        <li><strong>Parte Inferior:</strong> Botón "Scan plant"[cite: 8].</li>
+    </ul>
+    <p><em>Basado en el boceto de la página 3 del documento[cite: 22, 24, 25].</em></p>
+</div>
+
+<div id="Logica" class="tab-content">
+    <h2>3. Lógica de Funcionamiento</h2>
+    <p>La lógica se basa en eventos lineales[cite: 30]:</p>
+    <div class="code-block">
+        // Al estar lista la IA [cite: 36]<br>
+        when Look1.ClassifierReady -> Label2.Text = "Ready!" [cite: 37]<br><br>
+        // Al hacer clic en escanear [cite: 38]<br>
+        when Button1.Click -> call Look1.ClassifyVideoData [cite: 39]<br><br>
+        // Al obtener resultado [cite: 40]<br>
+        when Look1.GotClassification -> <br>
+        &nbsp;&nbsp;Label3.Text = result [cite: 41]<br>
+        &nbsp;&nbsp;LightSensor1.Enabled = true [cite: 42]
+    </div>
+    <h3>Mejoras Recomendadas:</h3>
+    <ul>
+        <li>Cambio dinámico del color de fondo según el valor de Lux[cite: 64].</li>
+        <li>Uso de notificaciones (Notifier) para indicar "Escaneando..."[cite: 65].</li>
+    </ul>
+</div>
+
+<div id="Manual" class="tab-content">
+    <h2>4. Manual de Usuario</h2>
+    <ol>
+        <li>Abrir la app y permitir acceso al sensor de luz[cite: 67].</li>
+        <li>Observar el valor de lux en la parte superior[cite: 68].</li>
+        <li>Colocar el teléfono cerca de la planta[cite: 69].</li>
+        <li>Pulsar el botón <strong>"Scan plant"</strong>[cite: 70].</li>
+        <li>La información se cargará automáticamente en el centro de la pantalla[cite: 71].</li>
+    </ol>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        // Ocultar todo el contenido de las pestañas
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+        // Quitar la clase "active" de todos los botones
+        tablinks = document.getElementsByClassName("tab-link");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        // Mostrar la pestaña actual y añadir clase active al botón
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+</script>
+
+</body>
+</html>
